@@ -129,6 +129,7 @@ Frontend runs at: `http://localhost:3000`
 ---
 
 ## Data Flow — Frontend ↔ Backend
+## Data Flow Between Vue Frontend and Node.js Backend
 
 ### Initial Load
 `App.vue` mounts → calls `/api/stats` for the dashboard counters.  
