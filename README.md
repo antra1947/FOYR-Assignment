@@ -1,4 +1,4 @@
-��# File Explorer — Recursive Tree with Lazy Loading
+# File Explorer — Recursive Tree with Lazy Loading
 
 A full-stack MEVN application built for the FOYR Full Stack Developer Intern assignment (Option 1).  
 It demonstrates recursive Vue components, lazy-loaded folder expansion, and a clean REST API backed by MongoDB.
@@ -58,7 +58,7 @@ README.md
 ### Prerequisites
 
 - Node.js v14+
-- MongoDB running locally (`mongod`**or** a MongoDB Atlas connection string
+- MongoDB running locally (`mongod`) **or** a MongoDB Atlas connection string
 
 ---
 
@@ -121,7 +121,7 @@ Frontend runs at: `http://localhost:3000`
 
 | Method | Endpoint                    | Description                          |
 |--------|-----------------------------|--------------------------------------|
-| GET    | `/api/items`                | Fetch root-level items (parentId = null|
+| GET    | `/api/items`                | Fetch root-level items (parentId = null) |
 | GET    | `/api/items/:id/children`   | Fetch direct children of a folder    |
 | GET    | `/api/search?query=text`    | Search files and folders by name     |
 | GET    | `/api/stats`                | Get total file and folder counts     |
@@ -144,7 +144,7 @@ When a user clicks a folder in `TreeItem.vue`:
 This means the entire tree is never fetched upfront. Only the paths the user navigates are loaded.
 
 ### Search
-Debounced input (300msin `App.vue` calls `GET /api/search?query=...`.  
+Debounced input (300ms) in `App.vue` calls `GET /api/search?query=...`.  
 Results are passed as a prop to `FileExplorer.vue`, which renders a flat result list instead of the tree.
 
 ### File Preview
@@ -182,10 +182,10 @@ Vue 3 Composition API only — `ref` and `computed`. No Pinia needed; state is c
 
 ### Lazy Loading Guard
 ```js
-if (isExpanded.value && !hasLoadedChildren.value{
+if (isExpanded.value && !hasLoadedChildren.value) {
   // fetch children — only runs once per folder
 }
 ```
 
 ### Debounced Search
-Search input waits 300ms after the user stops typing before hitting the API, reducing unnecessary requests.
+Search input waits 300ms after the user stops typing before hitting the API, reducing unnecessary requests.
